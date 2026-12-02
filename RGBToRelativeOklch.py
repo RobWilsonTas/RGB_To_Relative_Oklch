@@ -231,8 +231,8 @@ def relativeOklchToRgb(oklchArray):
 
     Accept a real numeric array of shape (..., 3). Lightness and relative
     chroma must be in [0, 1], and hue in degrees in [0, 360].
-    Return an array of the same shape. Raise ValueError if a colour falls
-    into a gap in the sRGB gamut.
+    Return an array of the same shape. Clamp negative red to zero in the blue
+    gamut gap. Other out-of-range channel values can raise ValueError.
     """
     oklchArray = np.asarray(oklchArray)
     if oklchArray.ndim == 0 or oklchArray.shape[-1] != 3:
@@ -262,9 +262,10 @@ def relativeOklchToRgb(oklchArray):
             lms = lab @ _labToLms.T
             linear = lms**3 @ _lmsToRgb.T
             linear[~coloured] = lab[~coloured, :1]**3
-            # Boundary bisection and the hue round-trip can leave tiny residuals.
-            if linear.min() < -1e-7 or linear.max() > 1.0 + 1e-7:
-                raise ValueError("A colour falls in a gap in the sRGB gamut")
+            # Allow negative red in the blue gap. The clip also clears small
+            # round-off errors at any face of the cube.
+            if linear[:, 1:].min() < -1e-7 or linear.max() > 1.0 + 1e-7:
+                raise ValueError("A colour falls outside the supported sRGB gamut")
             np.clip(linear, 0.0, 1.0, out=linear)
             encoded = np.where(linear <= 0.0031308, 12.92 * linear, 1.055 * linear ** (1.0 / 2.4) - 0.055)
             encoded[linear == 1.0] = 1.0
