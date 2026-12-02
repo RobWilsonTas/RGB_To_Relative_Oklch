@@ -1,4 +1,4 @@
-For some reason no one had made something for python to be able to convert rgb to relative oklch
+For some reason no one had made something for python to be able to convert rgb to relative oklch, so I got Codex to make this one 
 
 This takes a python array for an rgb image and converts to relative oklch
 
