@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relative-oklch"
+version = "0.1.0"
+description = "Convert between sRGB arrays and sRGB gamut-relative OKLCH with NumPy"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+
+[tool.setuptools]
+py-modules = ["relative_oklch"]
