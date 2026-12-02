@@ -11,4 +11,4 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.24"]
 
 [tool.setuptools]
-py-modules = ["relative_oklch"]
+py-modules = ["RGBToRelativeOklch.py"]
